@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { BusinessLogicModule } from './business-logic/business-logic.module';
+import { SongsMvcController } from './presentation/controllers/songs-mvc.controller';
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { BusinessLogicModule } from './business-logic/business-logic.module';
     }),
     BusinessLogicModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, SongsMvcController],
   providers: [AppService],
 })
 export class AppModule {}

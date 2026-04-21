@@ -15,6 +15,14 @@ export class ArtistRepository implements IArtistRepository {
     return this.repo.findOne({ where: { name } });
   }
 
+  async findById(id: number): Promise<Artist | null> {
+    return this.repo.findOne({ where: { artistId: id } });
+  }
+
+  async findAll(): Promise<Artist[]> {
+    return this.repo.find({ order: { name: 'ASC' } });
+  }
+
   async create(name: string): Promise<Artist> {
     const artist = this.repo.create({ name });
     return this.repo.save(artist);
