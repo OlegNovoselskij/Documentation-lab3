@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Songs CRUD</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 32px; background: #f7f7f7; }
+      h1 { margin-bottom: 16px; }
+      a, button { font-size: 14px; }
+      .actions { display: flex; gap: 8px; }
+      table { width: 100%; border-collapse: collapse; background: #fff; }
+      th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+      th { background: #f0f0f0; }
+      .top { margin-bottom: 16px; }
+      .btn { display: inline-block; padding: 8px 12px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; border: none; cursor: pointer; }
+      .btn-danger { background: #dc2626; }
+      .btn-secondary { background: #4b5563; }
+      form { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Spotify Songs</h1>
+    <div class="top">
+      <a class="btn" href="/songs/new">+ Додати пісню</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Назва</th>
+          <th>Виконавець</th>
+          <th>Жанр</th>
+          <th>Тривалість (сек)</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each songs}}
+        <tr>
+          <td>{{this.songId}}</td>
+          <td>{{this.title}}</td>
+          <td>{{this.artist.name}}</td>
+          <td>{{this.genre}}</td>
+          <td>{{this.duration}}</td>
+          <td>
+            <div class="actions">
+              <a class="btn btn-secondary" href="/songs/{{this.songId}}/edit">Редагувати</a>
+              <form method="post" action="/songs/{{this.songId}}/delete">
+                <button class="btn btn-danger" type="submit">Видалити</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </body>
+  </html>

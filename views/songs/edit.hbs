@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Редагування пісні</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 32px; background: #f7f7f7; }
+      .card { max-width: 620px; background: #fff; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+      .field { margin-bottom: 14px; }
+      label { display: block; margin-bottom: 6px; font-weight: 600; }
+      input { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 6px; }
+      .actions { display: flex; gap: 8px; margin-top: 10px; }
+      .btn { padding: 8px 12px; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; color: #fff; background: #2563eb; }
+      .btn-secondary { background: #4b5563; }
+    </style>
+  </head>
+  <body>
+    <h1>Редагування пісні #{{song.songId}}</h1>
+    <div class="card">
+      <form method="post" action="/songs/{{song.songId}}">
+        <div class="field">
+          <label>Назва</label>
+          <input name="title" value="{{song.title}}" required />
+        </div>
+        <div class="field">
+          <label>Виконавець</label>
+          <input name="artistName" value="{{song.artist.name}}" required />
+        </div>
+        <div class="field">
+          <label>Жанр</label>
+          <input name="genre" value="{{song.genre}}" />
+        </div>
+        <div class="field">
+          <label>Тривалість (сек)</label>
+          <input name="duration" type="number" min="1" value="{{song.duration}}" required />
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Зберегти</button>
+          <a class="btn btn-secondary" href="/songs">Назад</a>
+        </div>
+      </form>
+    </div>
+  </body>
+  </html>
